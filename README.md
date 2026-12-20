@@ -37,9 +37,9 @@ LF1 also attempts to queue the request before it selects a reply. A separate wor
 | Component | Responsibility |
 | --- | --- |
 | [Web interface](frontend/Finbot.html) | Sends a message by HTTP POST and displays the response as text. |
-| [LF0 · Chat handler](backend/chat_handler.py) | Calls Lex V2 RecognizeText and returns the first reply. |
-| [LF1 · Fulfillment](backend/fulfillment.py) | Reads UserName, CardType and Location slots, handles requests and sends events to SQS. |
-| [LF2 · Worker](backend/worker.py) | Reads SQS records and publishes their contents to SNS. |
+| [LF0 · Chat handler](backend/LF0-chat_handler.py) | Calls Lex V2 RecognizeText and returns the first reply. |
+| [LF1 · Fulfillment](backend/LF1-fulfillment.py) | Reads UserName, CardType and Location slots, handles requests and sends events to SQS. |
+| [LF2 · Worker](backend/LF2-worker.py) | Reads SQS records and publishes their contents to SNS. |
 | [GetUsers utility](backend/get_users.py) | Returns a page of DynamoDB records. The chat interface does not call this separate function. |
 
 ## Example requests
